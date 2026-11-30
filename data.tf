@@ -81,7 +81,8 @@ data "aws_iam_policy_document" "mwaa" {
       "logs:GetLogEvents",
       "logs:GetLogRecord",
       "logs:GetLogGroupFields",
-      "logs:GetQueryResults"
+      "logs:GetQueryResults",
+      "logs:DescribeLogStreams"
     ]
     resources = [
       "arn:${data.aws_partition.current.partition}:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:airflow-${var.name}-*"
@@ -193,12 +194,6 @@ data "aws_iam_policy_document" "mwaa" {
     actions = [
       "logs:*"
     ]
-    resources = ["arn:${data.aws_partition.current.partition}:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/*"]
-  }
-
-  statement {
-    effect    = "Allow"
-    actions   = ["cloudwatch:*"]
     resources = ["arn:${data.aws_partition.current.partition}:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/*"]
   }
 }
